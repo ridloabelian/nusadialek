@@ -1,0 +1,261 @@
+{
+  "eval_metrics": {
+    "model_id": "ridloabelian/nusadialek-qwen3-4b-lora",
+    "gguf_model_id": "ridloabelian/nusadialek-qwen3-4b-gguf",
+    "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "dataset": "ridloabelian/nusadialek-bench",
+    "hardware": {
+      "gpu": "NVIDIA L4",
+      "cc": "8.9",
+      "vram_gb": 22.0,
+      "dtype": "torch.bfloat16",
+      "quantization": "native_bf16_lora"
+    },
+    "training": {
+      "train_samples": 3224,
+      "val_samples": 320,
+      "test_samples": 400,
+      "epochs": 3,
+      "train_bs": 2,
+      "grad_accum": 8,
+      "effective_bs": 16,
+      "optimizer_steps": 606,
+      "lr": 0.0002,
+      "lora_r": 32,
+      "lora_alpha": 64,
+      "val_loss": 1.6503,
+      "train_seconds": 2583.0
+    },
+    "eval_seconds": {
+      "base": 256.1,
+      "finetuned": 265.5
+    },
+    "base": {
+      "total_items": 400,
+      "translation": {
+        "count": 136,
+        "chrf_pp": 34.5238,
+        "token_f1": 0.3186
+      },
+      "register_conversion": {
+        "count": 80,
+        "overall_register_acc": 0.1125,
+        "krama_inggil_lemes_count": 32,
+        "krama_inggil_lemes_acc": 0.0,
+        "marker_hit_rate": 0.4,
+        "no_contamination_rate": 0.3625,
+        "token_f1": 0.3904
+      },
+      "codeswitch_json": {
+        "count": 92,
+        "json_valid_rate": 1.0,
+        "schema_exact_rate": 0.0,
+        "dialect_acc": 0.0,
+        "intent_acc": 0.0,
+        "entity_f1": 0.1686,
+        "normalized_id_f1": 0.0363,
+        "strict_pass_rate": 0.0
+      },
+      "grounded_qa": {
+        "count": 92,
+        "overall_qa_acc": 0.7391,
+        "grounded_answer_acc": 0.5741,
+        "grounded_fact_recall": 0.7932,
+        "abstention_acc": 0.9737
+      },
+      "by_variety": {
+        "jawa": {
+          "count": 50,
+          "translation_chrf_pp": 40.135,
+          "translation_token_f1": 0.3798,
+          "register_acc": 0.0,
+          "codeswitch_pass": 0.0,
+          "qa_pass": 0.9
+        },
+        "sunda": {
+          "count": 50,
+          "translation_chrf_pp": 36.2171,
+          "translation_token_f1": 0.3303,
+          "register_acc": 0.0,
+          "codeswitch_pass": 0.0,
+          "qa_pass": 0.6
+        },
+        "minang": {
+          "count": 50,
+          "translation_chrf_pp": 42.9728,
+          "translation_token_f1": 0.4173,
+          "register_acc": 0.0,
+          "codeswitch_pass": 0.0,
+          "qa_pass": 0.75
+        },
+        "bali": {
+          "count": 50,
+          "translation_chrf_pp": 32.4261,
+          "translation_token_f1": 0.3243,
+          "register_acc": 0.0,
+          "codeswitch_pass": 0.0,
+          "qa_pass": 0.8333
+        },
+        "batak_toba": {
+          "count": 50,
+          "translation_chrf_pp": 27.445,
+          "translation_token_f1": 0.2415,
+          "register_acc": 0.0,
+          "codeswitch_pass": 0.0,
+          "qa_pass": 0.6667
+        },
+        "bugis_makassar": {
+          "count": 50,
+          "translation_chrf_pp": 24.1222,
+          "translation_token_f1": 0.1985,
+          "register_acc": 0.0,
+          "codeswitch_pass": 0.0,
+          "qa_pass": 0.5833
+        },
+        "banjar": {
+          "count": 50,
+          "translation_chrf_pp": 35.8722,
+          "translation_token_f1": 0.3446,
+          "register_acc": 0.5,
+          "codeswitch_pass": 0.0,
+          "qa_pass": 0.75
+        },
+        "betawi_cs": {
+          "count": 50,
+          "translation_chrf_pp": 38.6228,
+          "translation_token_f1": 0.3289,
+          "register_acc": 0.625,
+          "codeswitch_pass": 0.0,
+          "qa_pass": 0.8333
+        }
+      }
+    },
+    "finetuned": {
+      "total_items": 400,
+      "translation": {
+        "count": 136,
+        "chrf_pp": 40.3944,
+        "token_f1": 0.3926
+      },
+      "register_conversion": {
+        "count": 80,
+        "overall_register_acc": 0.7,
+        "krama_inggil_lemes_count": 32,
+        "krama_inggil_lemes_acc": 0.5,
+        "marker_hit_rate": 0.9375,
+        "no_contamination_rate": 0.7875,
+        "token_f1": 0.6837
+      },
+      "codeswitch_json": {
+        "count": 92,
+        "json_valid_rate": 1.0,
+        "schema_exact_rate": 1.0,
+        "dialect_acc": 1.0,
+        "intent_acc": 1.0,
+        "entity_f1": 0.8845,
+        "normalized_id_f1": 0.9773,
+        "strict_pass_rate": 0.9674
+      },
+      "grounded_qa": {
+        "count": 92,
+        "overall_qa_acc": 0.8804,
+        "grounded_answer_acc": 0.8333,
+        "grounded_fact_recall": 0.9198,
+        "abstention_acc": 0.9474
+      },
+      "by_variety": {
+        "jawa": {
+          "count": 50,
+          "translation_chrf_pp": 44.9486,
+          "translation_token_f1": 0.4584,
+          "register_acc": 0.625,
+          "codeswitch_pass": 1.0,
+          "qa_pass": 0.8
+        },
+        "sunda": {
+          "count": 50,
+          "translation_chrf_pp": 39.9514,
+          "translation_token_f1": 0.3967,
+          "register_acc": 0.375,
+          "codeswitch_pass": 1.0,
+          "qa_pass": 0.8
+        },
+        "minang": {
+          "count": 50,
+          "translation_chrf_pp": 46.2817,
+          "translation_token_f1": 0.4473,
+          "register_acc": 0.5,
+          "codeswitch_pass": 1.0,
+          "qa_pass": 0.8333
+        },
+        "bali": {
+          "count": 50,
+          "translation_chrf_pp": 40.8039,
+          "translation_token_f1": 0.3768,
+          "register_acc": 0.75,
+          "codeswitch_pass": 0.9167,
+          "qa_pass": 1.0
+        },
+        "batak_toba": {
+          "count": 50,
+          "translation_chrf_pp": 33.78,
+          "translation_token_f1": 0.3443,
+          "register_acc": 0.75,
+          "codeswitch_pass": 0.9167,
+          "qa_pass": 0.8333
+        },
+        "bugis_makassar": {
+          "count": 50,
+          "translation_chrf_pp": 29.9439,
+          "translation_token_f1": 0.2565,
+          "register_acc": 1.0,
+          "codeswitch_pass": 1.0,
+          "qa_pass": 0.75
+        },
+        "banjar": {
+          "count": 50,
+          "translation_chrf_pp": 41.6717,
+          "translation_token_f1": 0.4267,
+          "register_acc": 1.0,
+          "codeswitch_pass": 0.9167,
+          "qa_pass": 1.0
+        },
+        "betawi_cs": {
+          "count": 50,
+          "translation_chrf_pp": 46.6878,
+          "translation_token_f1": 0.4493,
+          "register_acc": 1.0,
+          "codeswitch_pass": 1.0,
+          "qa_pass": 1.0
+        }
+      }
+    }
+  },
+  "gguf_info": {
+    "llama_cpp_tag": "b13097",
+    "q4_k_m_file": "nusadialek-qwen3-4b-v1-Q4_K_M.gguf",
+    "q4_k_m_size_bytes": 2497278976,
+    "lora_f16_file": "nusadialek-qwen3-4b-v1-lora-f16.gguf",
+    "lora_f16_size_bytes": 132156096,
+    "llama_smoke_bin": "llama-completion",
+    "llama_smoke_output": "Panjenengan sampun dhahar sega pecel enjang menika.\n\n> EOF by user"
+  },
+  "lora_digests": {
+    "README.md": "39201b27926e11fdde9074f81efcdb90288b703d1b0e2ee53904a0e8f56672f8",
+    "adapter_config.json": "4fdfb030b84146f240d297786f99bb59f47a6bdb009ff3fbe0002e0235f3d56a",
+    "adapter_model.safetensors": "acadf26961910fe79e23a62284c18a2fc0fc7a4a2f9bb36f6846e647038ae14c",
+    "chat_template.jinja": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+    "eval_metrics.json": "304b8e1d4cf9eb93ebc83121a6abcb9bb8742656d40ba5e6d5803d797b4f7277",
+    "showcase_samples.json": "15cffe6ba7e84ac7e2a2452731ce722a402b80f9d35dfb7ef8b17b81ed857ecb",
+    "tokenizer.json": "9fbb75e98504b6ad46a7cef832d50d56c642fc77ba2c0926ea22d2d35ad4ea68",
+    "tokenizer_config.json": "e7979df876a7bccca3d4300c252ba4a13657c7ac23e62a98498c8b56dfac39ab",
+    "training_history.json": "df4e61bf2e2063f1d46d4b2098e991281e92417608bd624e23818b3f40434e00"
+  },
+  "gguf_digests": {
+    "Modelfile": "0826fff3e438d41b4120dfec06e39d62bd8ca9b0dd048074640d5dc25a95cc3c",
+    "README.md": "c2236691da3b2d75b3b5e4ef9fd52ec732d94e7d7c5b036a6bd22828c0490b83",
+    "eval_metrics.json": "304b8e1d4cf9eb93ebc83121a6abcb9bb8742656d40ba5e6d5803d797b4f7277",
+    "nusadialek-qwen3-4b-v1-Q4_K_M.gguf": "81da1db1f17f5ff1ef2d56aa3b708ef5443e2cb4869bda3fcaf2381b5323c001",
+    "nusadialek-qwen3-4b-v1-lora-f16.gguf": "967ab4b1055c68568a29179f1a08ad06049535f3fd7c3b5fc4ca3e4a912b803c"
+  }
+}

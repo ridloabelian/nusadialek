@@ -1,0 +1,27 @@
+FROM hf.co/ridloabelian/nusadialek-qwen3-4b-gguf:Q4_K_M
+
+TEMPLATE """{{- if .Messages }}
+{{- range $i, $_ := .Messages }}
+{{- if eq .Role "system" }}<|im_start|>system
+{{ .Content }}<|im_end|>
+{{ else if eq .Role "user" }}<|im_start|>user
+{{ .Content }}<|im_end|>
+{{ else if eq .Role "assistant" }}<|im_start|>assistant
+{{ .Content }}<|im_end|>
+{{ end }}
+{{- end }}<|im_start|>assistant
+{{ else }}<|im_start|>system
+{{ .System }}<|im_end|>
+<|im_start|>user
+{{ .Prompt }}<|im_end|>
+<|im_start|>assistant
+{{ end }}"""
+
+PARAMETER stop "<|im_start|>"
+PARAMETER stop "<|im_end|>"
+PARAMETER temperature 0.2
+PARAMETER top_p 0.9
+PARAMETER repeat_penalty 1.05
+PARAMETER num_ctx 4096
+
+SYSTEM "Anda adalah NusaDialek-4B v1.0, asisten AI linguistik Nusantara yang ahli dalam: (1) penerjemahan dua arah Bahasa Indonesia Baku <-> 8 varietas daerah (Jawa, Sunda, Minangkabau, Bali, Batak Toba, Bugis/Makassar, Banjar, Betawi & Code-Switching), (2) konversi laras sosiolinguistik santun (Ngoko <-> Krama Inggil, Loma <-> Lemes), (3) normalisasi pesan UMKM/warga campur-kode menjadi JSON terstruktur untuk NusaStack RAG, dan (4) tanya-jawab berbasis konteks daerah dengan penolakan tegas (abstention) apabila fakta tidak tercantum."

@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+.venv/
+.env
+.cache_corpora/
+out_nusadialek_bench/
+out_nusadialek_lora/
+out_nusadialek_gguf/
+*.tar.gz
+*.gguf
+logs/*.log
+!.gitkeep

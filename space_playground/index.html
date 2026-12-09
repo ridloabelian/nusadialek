@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NusaDialek-4B v1.0 — Nusantara Dialects &amp; Polite Register Playground</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge-row">
+        <span class="badge">Qwen3-4B-Instruct-2507 (Apache-2.0)</span>
+        <span class="badge accent">8 Nusantara Varieties</span>
+        <span class="badge">GGUF Q4_K_M + LoRA F16</span>
+        <span class="badge">NusaStack RAG Ready</span>
+      </div>
+      <h1>NusaDialek-4B v1.0 Playground</h1>
+      <p class="subtitle">
+        Model LLM spesialis 8 bahasa daerah Nusantara (Jawa, Sunda, Minangkabau, Bali, Batak Toba, Bugis/Makassar, Banjar, Betawi &amp; Code-Switching), konversi laras santun <strong>Ngoko ↔ Krama Inggil</strong> &amp; <strong>Loma ↔ Lemes</strong>, serta normalisasi JSON untuk <strong>NusaStack RAG</strong>.
+      </p>
+      <div class="links">
+        <a href="https://huggingface.co/ridloabelian/nusadialek-qwen3-4b-lora" target="_blank" rel="noopener">LoRA Model</a>
+        <a href="https://huggingface.co/ridloabelian/nusadialek-qwen3-4b-gguf" target="_blank" rel="noopener">GGUF &amp; Ollama</a>
+        <a href="https://huggingface.co/datasets/ridloabelian/nusadialek-bench" target="_blank" rel="noopener">NusaDialek-Bench (n=400 Test)</a>
+        <a href="https://github.com/ridloabelian/nusadialek" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>1. Benchmark Unseen (n = 400 · 50 per Varietas × 8)</h2>
+      <p class="muted" id="hw-summary">Memuat metrik evaluasi GPU dari data/eval_metrics.json...</p>
+      <div class="table-wrap">
+        <table id="metrics-table">
+          <thead>
+            <tr>
+              <th>Tugas &amp; Metrik Evaluasi</th>
+              <th>Untuned Qwen3-4B</th>
+              <th>NusaDialek-4B v1.0</th>
+              <th>Gain</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <h3 class="subhead">Performa per Varietas Nusantara (n = 50 per varietas)</h3>
+      <div class="table-wrap">
+        <table id="variety-table">
+          <thead>
+            <tr>
+              <th>Varietas</th>
+              <th>Trans chrF++ (Base → FT)</th>
+              <th>Register Acc (Base → FT)</th>
+              <th>JSON Strict Pass (Base → FT)</th>
+              <th>Grounded QA Acc (Base → FT)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>2. Konverter Laras Santun (Ngoko ↔ Krama Inggil &amp; Loma ↔ Lemes)</h2>
+        <p class="muted">Mesin sosiolinguistik Nusantara membedakan subjek terhormat (<em>Krama Inggil / Lemes Batur</em>) vs diri sendiri (<em>Krama Andhap / Lemes Sorangan</em>).</p>
+        <div class="controls">
+          <label>Arah Konversi:
+            <select id="reg-mode">
+              <option value="jawa_ngoko_krama_honor">Jawa: Ngoko → Krama Inggil (Subjek Terhormat)</option>
+              <option value="jawa_ngoko_krama_self">Jawa: Ngoko → Krama Madya/Andhap (Diri Sendiri)</option>
+              <option value="jawa_krama_ngoko">Jawa: Krama Inggil → Ngoko</option>
+              <option value="sunda_loma_lemes_other">Sunda: Loma → Lemes keur Batur</option>
+              <option value="sunda_loma_lemes_self">Sunda: Loma → Lemes keur Sorangan</option>
+              <option value="sunda_lemes_loma">Sunda: Lemes → Loma</option>
+            </select>
+          </label>
+          <button id="reg-preset-btn" type="button" class="btn-secondary">Muat Contoh</button>
+        </div>
+        <textarea id="reg-input" rows="3" placeholder="Masukkan kalimat Jawa atau Sunda..."></textarea>
+        <button id="reg-run-btn" type="button" class="btn-primary">Konversi Laras &amp; Analisis Marker</button>
+        <div class="output-box">
+          <div class="out-label">Hasil Konversi Laras:</div>
+          <pre id="reg-output">—</pre>
+          <div class="tag-row" id="reg-markers"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. Demo Normalisasi Code-Switch → NusaStack RAG Bridge</h2>
+        <p class="muted">Ubah pesan UMKM/warga campur-kode menjadi JSON 5-kunci siap kuiri <code>NusaStack</code> RAG dengan deteksi abstention.</p>
+        <div class="controls">
+          <label>Contoh Varietas:
+            <select id="cs-preset">
+              <option value="jawa">Jawa Ngoko UMKM (NIB &amp; KUR)</option>
+              <option value="sunda">Sunda UMKM (Pesanan &amp; Transfer)</option>
+              <option value="minang">Minangkabau (KUR UMKM)</option>
+              <option value="bali">Bali (Pesanan Kuliner)</option>
+              <option value="batak_toba">Batak Toba (Order &amp; Ongkir)</option>
+              <option value="bugis_makassar">Bugis/Makassar (Logistik)</option>
+              <option value="banjar">Banjar (Perizinan UMKM)</option>
+              <option value="betawi_cs">Betawi &amp; Urban CS (QRIS Order)</option>
+            </select>
+          </label>
+        </div>
+        <textarea id="cs-input" rows="3"></textarea>
+        <button id="cs-run-btn" type="button" class="btn-primary">Normalisasi ke JSON &amp; NusaStack Query</button>
+        <div class="output-box">
+          <div class="out-label">JSON Terstruktur &amp; NusaStack Retrieval Payload:</div>
+          <pre id="cs-output">—</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Head-to-Head Unseen Showcase (Untuned Qwen3-4B vs NusaDialek-4B v1.0)</h2>
+      <div class="filter-row">
+        <label>Filter Tugas:
+          <select id="showcase-task-filter">
+            <option value="all">Semua Tugas (16 Sampel)</option>
+            <option value="translation">Bidirectional Translation</option>
+            <option value="register_conversion">Register Conversion</option>
+            <option value="codeswitch_json">Code-Switch JSON</option>
+            <option value="grounded_qa">Grounded QA &amp; Abstention</option>
+          </select>
+        </label>
+        <label>Pilih Sampel:
+          <select id="showcase-select"></select>
+        </label>
+      </div>
+      <div class="prompt-box">
+        <div class="out-label" id="sc-meta">Prompt Unseen Test</div>
+        <pre id="sc-prompt">—</pre>
+      </div>
+      <div class="grid-3">
+        <div class="col-box">
+          <div class="out-label">Gold Reference</div>
+          <pre id="sc-gold">—</pre>
+        </div>
+        <div class="col-box">
+          <div class="out-label">Untuned Qwen3-4B <span id="sc-base-badge" class="tag"></span></div>
+          <pre id="sc-base">—</pre>
+        </div>
+        <div class="col-box highlight">
+          <div class="out-label">NusaDialek-4B v1.0 <span id="sc-ft-badge" class="tag ok"></span></div>
+          <pre id="sc-ft">—</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>5. Jalankan Lokal (1-Click Ollama &amp; llama.cpp)</h2>
+      <pre class="code-snippet">ollama run hf.co/ridloabelian/nusadialek-qwen3-4b-gguf:Q4_K_M</pre>
+      <pre class="code-snippet">llama-cli -hf ridloabelian/nusadialek-qwen3-4b-gguf:Q4_K_M -cnv</pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

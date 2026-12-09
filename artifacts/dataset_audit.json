@@ -1,0 +1,86 @@
+{
+  "counts": {
+    "train": 3224,
+    "validation": 320,
+    "test": 400
+  },
+  "test_by_variety": {
+    "jawa": 50,
+    "sunda": 50,
+    "minang": 50,
+    "bali": 50,
+    "batak_toba": 50,
+    "bugis_makassar": 50,
+    "banjar": 50,
+    "betawi_cs": 50
+  },
+  "test_by_task": {
+    "translation": 136,
+    "register_conversion": 80,
+    "codeswitch_json": 92,
+    "grounded_qa": 92
+  },
+  "source_counts": {
+    "train": {
+      "nusadialek_grounded_qa": 504,
+      "nusadialek_register_engine": 960,
+      "google/fleurs": 73,
+      "indonlp/NusaX-MT": 421,
+      "Muennighoff/flores200": 546,
+      "nusadialek_umkm_engine": 560,
+      "indonlp/nusatranslation_mt": 160
+    },
+    "validation": {
+      "indonlp/NusaX-MT": 45,
+      "Muennighoff/flores200": 59,
+      "indonlp/nusatranslation_mt": 16,
+      "nusadialek_register_engine": 72,
+      "nusadialek_umkm_engine": 64,
+      "nusadialek_grounded_qa": 64
+    },
+    "test": {
+      "indonlp/NusaX-MT": 45,
+      "Muennighoff/flores200": 68,
+      "google/fleurs": 5,
+      "indonlp/nusatranslation_mt": 18,
+      "nusadialek_register_engine": 80,
+      "nusadialek_umkm_engine": 92,
+      "nusadialek_grounded_qa": 92
+    }
+  },
+  "cross_split_text_overlap": 0,
+  "cross_split_group_overlap": 0,
+  "cross_split_context_overlap": 0,
+  "intra_split_prompt_duplicates": {
+    "train": 0,
+    "validation": 0,
+    "test": 0
+  },
+  "json_schema_errors": 0,
+  "licenses_verified": {
+    "indonlp/NusaX-MT": {
+      "license": "CC-BY-SA-4.0",
+      "repo_license": "Apache-2.0",
+      "url": "https://huggingface.co/datasets/indonlp/NusaX-MT"
+    },
+    "Muennighoff/flores200": {
+      "license": "CC-BY-SA-4.0",
+      "repo_license": "CC-BY-SA-4.0",
+      "url": "https://huggingface.co/datasets/Muennighoff/flores200"
+    },
+    "indonlp/nusatranslation_mt": {
+      "license": "Apache-2.0",
+      "repo_license": "Apache-2.0",
+      "url": "https://huggingface.co/datasets/indonlp/nusatranslation_mt"
+    },
+    "google/fleurs": {
+      "license": "CC-BY-4.0",
+      "repo_license": "CC-BY-4.0",
+      "url": "https://huggingface.co/datasets/google/fleurs"
+    }
+  },
+  "base_seed": 20261209,
+  "idr_parser_verified": true,
+  "showcase_count": 16,
+  "parquet_exported": true
+}

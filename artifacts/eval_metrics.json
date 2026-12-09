@@ -1,0 +1,232 @@
+{
+  "model_id": "ridloabelian/nusadialek-qwen3-4b-lora",
+  "gguf_model_id": "ridloabelian/nusadialek-qwen3-4b-gguf",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "dataset": "ridloabelian/nusadialek-bench",
+  "hardware": {
+    "gpu": "NVIDIA L4",
+    "cc": "8.9",
+    "vram_gb": 22.0,
+    "dtype": "torch.bfloat16",
+    "quantization": "native_bf16_lora"
+  },
+  "training": {
+    "train_samples": 3224,
+    "val_samples": 320,
+    "test_samples": 400,
+    "epochs": 3,
+    "train_bs": 2,
+    "grad_accum": 8,
+    "effective_bs": 16,
+    "optimizer_steps": 606,
+    "lr": 0.0002,
+    "lora_r": 32,
+    "lora_alpha": 64,
+    "val_loss": 1.6503,
+    "train_seconds": 2583.0
+  },
+  "eval_seconds": {
+    "base": 256.1,
+    "finetuned": 265.5
+  },
+  "base": {
+    "total_items": 400,
+    "translation": {
+      "count": 136,
+      "chrf_pp": 34.5238,
+      "token_f1": 0.3186
+    },
+    "register_conversion": {
+      "count": 80,
+      "overall_register_acc": 0.1125,
+      "krama_inggil_lemes_count": 32,
+      "krama_inggil_lemes_acc": 0.0,
+      "marker_hit_rate": 0.4,
+      "no_contamination_rate": 0.3625,
+      "token_f1": 0.3904
+    },
+    "codeswitch_json": {
+      "count": 92,
+      "json_valid_rate": 1.0,
+      "schema_exact_rate": 0.0,
+      "dialect_acc": 0.0,
+      "intent_acc": 0.0,
+      "entity_f1": 0.1686,
+      "normalized_id_f1": 0.0363,
+      "strict_pass_rate": 0.0
+    },
+    "grounded_qa": {
+      "count": 92,
+      "overall_qa_acc": 0.7391,
+      "grounded_answer_acc": 0.5741,
+      "grounded_fact_recall": 0.7932,
+      "abstention_acc": 0.9737
+    },
+    "by_variety": {
+      "jawa": {
+        "count": 50,
+        "translation_chrf_pp": 40.135,
+        "translation_token_f1": 0.3798,
+        "register_acc": 0.0,
+        "codeswitch_pass": 0.0,
+        "qa_pass": 0.9
+      },
+      "sunda": {
+        "count": 50,
+        "translation_chrf_pp": 36.2171,
+        "translation_token_f1": 0.3303,
+        "register_acc": 0.0,
+        "codeswitch_pass": 0.0,
+        "qa_pass": 0.6
+      },
+      "minang": {
+        "count": 50,
+        "translation_chrf_pp": 42.9728,
+        "translation_token_f1": 0.4173,
+        "register_acc": 0.0,
+        "codeswitch_pass": 0.0,
+        "qa_pass": 0.75
+      },
+      "bali": {
+        "count": 50,
+        "translation_chrf_pp": 32.4261,
+        "translation_token_f1": 0.3243,
+        "register_acc": 0.0,
+        "codeswitch_pass": 0.0,
+        "qa_pass": 0.8333
+      },
+      "batak_toba": {
+        "count": 50,
+        "translation_chrf_pp": 27.445,
+        "translation_token_f1": 0.2415,
+        "register_acc": 0.0,
+        "codeswitch_pass": 0.0,
+        "qa_pass": 0.6667
+      },
+      "bugis_makassar": {
+        "count": 50,
+        "translation_chrf_pp": 24.1222,
+        "translation_token_f1": 0.1985,
+        "register_acc": 0.0,
+        "codeswitch_pass": 0.0,
+        "qa_pass": 0.5833
+      },
+      "banjar": {
+        "count": 50,
+        "translation_chrf_pp": 35.8722,
+        "translation_token_f1": 0.3446,
+        "register_acc": 0.5,
+        "codeswitch_pass": 0.0,
+        "qa_pass": 0.75
+      },
+      "betawi_cs": {
+        "count": 50,
+        "translation_chrf_pp": 38.6228,
+        "translation_token_f1": 0.3289,
+        "register_acc": 0.625,
+        "codeswitch_pass": 0.0,
+        "qa_pass": 0.8333
+      }
+    }
+  },
+  "finetuned": {
+    "total_items": 400,
+    "translation": {
+      "count": 136,
+      "chrf_pp": 40.3944,
+      "token_f1": 0.3926
+    },
+    "register_conversion": {
+      "count": 80,
+      "overall_register_acc": 0.7,
+      "krama_inggil_lemes_count": 32,
+      "krama_inggil_lemes_acc": 0.5,
+      "marker_hit_rate": 0.9375,
+      "no_contamination_rate": 0.7875,
+      "token_f1": 0.6837
+    },
+    "codeswitch_json": {
+      "count": 92,
+      "json_valid_rate": 1.0,
+      "schema_exact_rate": 1.0,
+      "dialect_acc": 1.0,
+      "intent_acc": 1.0,
+      "entity_f1": 0.8845,
+      "normalized_id_f1": 0.9773,
+      "strict_pass_rate": 0.9674
+    },
+    "grounded_qa": {
+      "count": 92,
+      "overall_qa_acc": 0.8804,
+      "grounded_answer_acc": 0.8333,
+      "grounded_fact_recall": 0.9198,
+      "abstention_acc": 0.9474
+    },
+    "by_variety": {
+      "jawa": {
+        "count": 50,
+        "translation_chrf_pp": 44.9486,
+        "translation_token_f1": 0.4584,
+        "register_acc": 0.625,
+        "codeswitch_pass": 1.0,
+        "qa_pass": 0.8
+      },
+      "sunda": {
+        "count": 50,
+        "translation_chrf_pp": 39.9514,
+        "translation_token_f1": 0.3967,
+        "register_acc": 0.375,
+        "codeswitch_pass": 1.0,
+        "qa_pass": 0.8
+      },
+      "minang": {
+        "count": 50,
+        "translation_chrf_pp": 46.2817,
+        "translation_token_f1": 0.4473,
+        "register_acc": 0.5,
+        "codeswitch_pass": 1.0,
+        "qa_pass": 0.8333
+      },
+      "bali": {
+        "count": 50,
+        "translation_chrf_pp": 40.8039,
+        "translation_token_f1": 0.3768,
+        "register_acc": 0.75,
+        "codeswitch_pass": 0.9167,
+        "qa_pass": 1.0
+      },
+      "batak_toba": {
+        "count": 50,
+        "translation_chrf_pp": 33.78,
+        "translation_token_f1": 0.3443,
+        "register_acc": 0.75,
+        "codeswitch_pass": 0.9167,
+        "qa_pass": 0.8333
+      },
+      "bugis_makassar": {
+        "count": 50,
+        "translation_chrf_pp": 29.9439,
+        "translation_token_f1": 0.2565,
+        "register_acc": 1.0,
+        "codeswitch_pass": 1.0,
+        "qa_pass": 0.75
+      },
+      "banjar": {
+        "count": 50,
+        "translation_chrf_pp": 41.6717,
+        "translation_token_f1": 0.4267,
+        "register_acc": 1.0,
+        "codeswitch_pass": 0.9167,
+        "qa_pass": 1.0
+      },
+      "betawi_cs": {
+        "count": 50,
+        "translation_chrf_pp": 46.6878,
+        "translation_token_f1": 0.4493,
+        "register_acc": 1.0,
+        "codeswitch_pass": 1.0,
+        "qa_pass": 1.0
+      }
+    }
+  }
+}

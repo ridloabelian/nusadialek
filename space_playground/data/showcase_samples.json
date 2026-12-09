@@ -1,0 +1,463 @@
+[
+  {
+    "id": "test_jawa_reg_0000",
+    "variety": "jawa",
+    "task": "register_conversion",
+    "direction": "casual_to_polite",
+    "corpus_source": "nusadialek_register_engine",
+    "prompt": "Ubah kalimat Jawa (Ngoko & Krama Inggil) berikut dari laras Ngoko ke laras Krama Inggil secara tepat tanpa penjelasan tambahan:\n\nSadurunge rapat ing pendopo kabupaten, Pak Carik njaluk diwenehi tongseng kambing esuk mau.",
+    "gold_output": "Saderengipun pepanggihan wonten ing pendopo kabupaten, Pak Carik nyuwun dipunparingi tongseng menda enjang kalawau.",
+    "base_output": "Sadurunge rapat ing pendopo kabupaten, Pak Carik menehi tongseng kambing esuk mau.",
+    "base_scores": {
+      "register_acc": 0.0,
+      "marker_hit": 0.0,
+      "no_contamination": 1.0,
+      "token_f1": 0.4615,
+      "matched_markers": [],
+      "leaked_markers": []
+    },
+    "finetuned_output": "Kalawang dhateng rapat wonten ing pendopo kabupaten, Pak Carik nyuwun dipunparingi tongseng kambing enjang menika.",
+    "finetuned_scores": {
+      "register_acc": 1.0,
+      "marker_hit": 1.0,
+      "no_contamination": 1.0,
+      "token_f1": 0.6897,
+      "matched_markers": [
+        "nyuwun",
+        "wonten",
+        "menika",
+        "dhateng",
+        "dipun"
+      ],
+      "leaked_markers": []
+    }
+  },
+  {
+    "id": "test_jawa_cs_0000",
+    "variety": "jawa",
+    "task": "codeswitch_json",
+    "direction": "dialect_to_json",
+    "corpus_source": "nusadialek_umkm_engine",
+    "prompt": "Normalisasikan pesan campur-kode warga/UMKM berikut ke format JSON terstruktur untuk NusaStack RAG dengan tepat 5 kunci (\"normalized_id\", \"dialect\", \"register\", \"intent\", \"entities\") tanpa teks lain:\n\nMas, pesen rendang daging kemasan 11 pak dikirim menyang Malang total regane dadi pira? Mugo oleh rega 275rb yo.",
+    "gold_output": "{\"normalized_id\": \"Saya ingin memesan rendang daging kemasan sebanyak 11 unit untuk dikirim ke Malang dengan anggaran Rp275.000.\", \"dialect\": \"jawa\", \"register\": \"ngoko\", \"intent\": \"umkm_order_pricing\", \"entities\": {\"items\": [\"rendang daging kemasan\"], \"quantity\": 11, \"amount_idr\": 275000, \"location\": \"Malang\", \"payment_method\": null, \"service_or_doc\": null}}",
+    "base_output": "{\n  \"normalized_id\": \"msg_001\",\n  \"dialect\": \"Jawa\",\n  \"register\": \"casual\",\n  \"intent\": \"inquiry_price\",\n  \"entities\": {\n    \"product\": \"rendang daging kemasan\",\n    \"quantity\": \"11 pak\",\n    \"destination\": \"Malang\",\n    \"requested_price\": \"275rb\"\n  }\n}",
+    "base_scores": {
+      "json_valid": 1.0,
+      "schema_exact": 0.0,
+      "dialect_acc": 0.0,
+      "register_acc": 0.0,
+      "intent_acc": 0.0,
+      "entity_f1": 0.0,
+      "normalized_id_f1": 0.0,
+      "codeswitch_pass": 0.0
+    },
+    "finetuned_output": "{\"normalized_id\": \"Saya ingin memesan rendang daging (11 unit) untuk dikirim ke Malang dengan anggaran Rp275.000.\", \"dialect\": \"jawa\", \"register\": \"ngoko\", \"intent\": \"umkm_order_pricing\", \"entities\": {\"items\": [\"rendang daging\"], \"quantity\": 11, \"amount_idr\": 275000, \"location\": \"Malang\", \"payment_method\": null, \"service_or_doc\": null}}",
+    "finetuned_scores": {
+      "json_valid": 1.0,
+      "schema_exact": 1.0,
+      "dialect_acc": 1.0,
+      "register_acc": 1.0,
+      "intent_acc": 1.0,
+      "entity_f1": 0.75,
+      "normalized_id_f1": 0.9375,
+      "codeswitch_pass": 1.0
+    }
+  },
+  {
+    "id": "test_sunda_reg_0000",
+    "variety": "sunda",
+    "task": "register_conversion",
+    "direction": "casual_to_polite",
+    "corpus_source": "nusadialek_register_engine",
+    "prompt": "Ubah kalimat Sunda (Loma & Lemes) berikut dari laras Loma ke laras Lemes secara tepat tanpa penjelasan tambahan:\n\nSamemeh acara di pendopo kabupaten, Pa Mantri menta dipangmeulikeun tongseng kambing isuk tadi.",
+    "gold_output": "Sateuacan acara di pendopo kabupaten, Pa Mantri nyuhunkeun dipangagaleuhkeun tongseng kambing enjing tadi.",
+    "base_output": "Samemeh acara di pendopo kabupaten, Pa Mantri disebutkeun tongseng kambing isuk tadi.",
+    "base_scores": {
+      "register_acc": 0.0,
+      "marker_hit": 0.0,
+      "no_contamination": 1.0,
+      "token_f1": 0.72,
+      "matched_markers": [],
+      "leaked_markers": []
+    },
+    "finetuned_output": "Samemeh acara di pendopo kabupaten, Pa Mantri nyuhunkeun dipangagaleuhkeun tongseng kambing enjing tadi.",
+    "finetuned_scores": {
+      "register_acc": 1.0,
+      "marker_hit": 1.0,
+      "no_contamination": 1.0,
+      "token_f1": 0.9231,
+      "matched_markers": [
+        "enjing"
+      ],
+      "leaked_markers": []
+    }
+  },
+  {
+    "id": "test_sunda_cs_0000",
+    "variety": "sunda",
+    "task": "codeswitch_json",
+    "direction": "dialect_to_json",
+    "corpus_source": "nusadialek_umkm_engine",
+    "prompt": "Normalisasikan pesan campur-kode warga/UMKM berikut ke format JSON terstruktur untuk NusaStack RAG dengan tepat 5 kunci (\"normalized_id\", \"dialect\", \"register\", \"intent\", \"entities\") tanpa teks lain:\n\nKang, mesen rendang daging kemasan 11 pak dikirim ka Malang total hargana sabaraha nya? Mugi tiasa 275rb.",
+    "gold_output": "{\"normalized_id\": \"Saya ingin memesan rendang daging kemasan sebanyak 11 unit untuk dikirim ke Malang dengan anggaran Rp275.000.\", \"dialect\": \"sunda\", \"register\": \"loma\", \"intent\": \"umkm_order_pricing\", \"entities\": {\"items\": [\"rendang daging kemasan\"], \"quantity\": 11, \"amount_idr\": 275000, \"location\": \"Malang\", \"payment_method\": null, \"service_or_doc\": null}}",
+    "base_output": "{\n  \"normalized_id\": \"msg_001\",\n  \"dialect\": \"Jawa\",\n  \"register\": \"casual\",\n  \"intent\": \"inquiry_price\",\n  \"entities\": {\n    \"product\": \"rendang daging kemasan\",\n    \"quantity\": \"11 pak\",\n    \"destination\": \"Malang\",\n    \"expected_price\": \"275rb\"\n  }\n}",
+    "base_scores": {
+      "json_valid": 1.0,
+      "schema_exact": 0.0,
+      "dialect_acc": 0.0,
+      "register_acc": 0.0,
+      "intent_acc": 0.0,
+      "entity_f1": 0.0,
+      "normalized_id_f1": 0.0,
+      "codeswitch_pass": 0.0
+    },
+    "finetuned_output": "{\"normalized_id\": \"Saya ingin memesan rendang daging kemasan sebanyak 11 unit untuk dikirim ke Malang dengan anggaran Rp275.000.\", \"dialect\": \"sunda\", \"register\": \"loma\", \"intent\": \"umkm_order_pricing\", \"entities\": {\"items\": [\"rendang daging\"], \"quantity\": 11, \"amount_idr\": 275000, \"location\": \"Malang\", \"payment_method\": null, \"service_or_doc\": null}}",
+    "finetuned_scores": {
+      "json_valid": 1.0,
+      "schema_exact": 1.0,
+      "dialect_acc": 1.0,
+      "register_acc": 1.0,
+      "intent_acc": 1.0,
+      "entity_f1": 0.75,
+      "normalized_id_f1": 1.0,
+      "codeswitch_pass": 1.0
+    }
+  },
+  {
+    "id": "test_minang_trans_0000",
+    "variety": "minang",
+    "task": "translation",
+    "direction": "daerah_to_id",
+    "corpus_source": "indonlp/NusaX-MT",
+    "prompt": "Terjemahkan kalimat Minangkabau berikut ke Bahasa Indonesia Baku secara tepat tanpa penjelasan tambahan:\n\nbali kaus, topi, atau jam tangan di kadai monoton roomstore bisa diago khusus pakai aplikasi di hape bosku",
+    "gold_output": "Beli kaos, topi atau jam tangan di lapak monoton roomstore bisa diego khusus pakai aplikasi di hape boskuh.",
+    "base_output": "Beli kaus, topi, atau jam tangan di toko kadai monoton roomstore bisa dilakukan khusus dengan menggunakan aplikasi di ponsel bosku.",
+    "base_scores": {
+      "chrf_pp": 59.46,
+      "token_f1": 0.6316,
+      "exact_match": 0.0
+    },
+    "finetuned_output": "Beli kaus, topi, atau jam tangan di kade kamar mandi roomstore bisa di agen khusus pakai aplikasi di hp kamu",
+    "finetuned_scores": {
+      "chrf_pp": 59.97,
+      "token_f1": 0.6316,
+      "exact_match": 0.0
+    }
+  },
+  {
+    "id": "test_minang_cs_0000",
+    "variety": "minang",
+    "task": "codeswitch_json",
+    "direction": "dialect_to_json",
+    "corpus_source": "nusadialek_umkm_engine",
+    "prompt": "Normalisasikan pesan campur-kode warga/UMKM berikut ke format JSON terstruktur untuk NusaStack RAG dengan tepat 5 kunci (\"normalized_id\", \"dialect\", \"register\", \"intent\", \"entities\") tanpa teks lain:\n\nUda, ambo nio pasan rendang daging kemasan 11 pak kirim ka Malang, barapo total haragonyo kalau 275rb?",
+    "gold_output": "{\"normalized_id\": \"Saya ingin memesan rendang daging kemasan sebanyak 11 unit untuk dikirim ke Malang dengan anggaran Rp275.000.\", \"dialect\": \"minang\", \"register\": \"casual\", \"intent\": \"umkm_order_pricing\", \"entities\": {\"items\": [\"rendang daging kemasan\"], \"quantity\": 11, \"amount_idr\": 275000, \"location\": \"Malang\", \"payment_method\": null, \"service_or_doc\": null}}",
+    "base_output": "{\"normalized_id\": \"nusa_001\", \"dialect\": \"Jawa\", \"register\": \"casual\", \"intent\": \"inquiry_price\", \"entities\": {\"product\": \"rendang daging kemasan\", \"quantity\": \"11 pak\", \"destination\": \"Malang\", \"price_offer\": \"275rb\"}}",
+    "base_scores": {
+      "json_valid": 1.0,
+      "schema_exact": 0.0,
+      "dialect_acc": 0.0,
+      "register_acc": 1.0,
+      "intent_acc": 0.0,
+      "entity_f1": 0.0,
+      "normalized_id_f1": 0.0,
+      "codeswitch_pass": 0.0
+    },
+    "finetuned_output": "{\"normalized_id\": \"Saya ingin memesan rendang daging dalam kemasan 11 unit untuk dikirim ke Malang dengan anggaran Rp275.000.\", \"dialect\": \"minang\", \"register\": \"casual\", \"intent\": \"umkm_order_pricing\", \"entities\": {\"items\": [\"rendang daging\"], \"quantity\": 11, \"amount_idr\": 275000, \"location\": \"Malang\", \"payment_method\": null, \"service_or_doc\": null}}",
+    "finetuned_scores": {
+      "json_valid": 1.0,
+      "schema_exact": 1.0,
+      "dialect_acc": 1.0,
+      "register_acc": 1.0,
+      "intent_acc": 1.0,
+      "entity_f1": 0.75,
+      "normalized_id_f1": 0.9412,
+      "codeswitch_pass": 1.0
+    }
+  },
+  {
+    "id": "test_bali_qa_0000",
+    "variety": "bali",
+    "task": "grounded_qa",
+    "direction": "grounded_answer",
+    "corpus_source": "nusadialek_grounded_qa",
+    "prompt": "Konteks Referensi:\nBerdasarkan PP Nomor 55 Tahun 2022, wajib pajak orang pribadi UMKM memperoleh batas omzet tidak kena pajak hingga Rp500.000.000 per tahun; omzet di atas batas tersebut dikenakan PPh Final sebesar 0,5%.\n\nPertanyaan (Bali - Basa Alus): Pira wates omzet bebas pajak antuk UMKM pribadi lan tarif PPh Final yening langkung saking wates manut aturan punika?\n\nInstruksi: Jawab secara akurat dalam bahasa Bali hanya berdasarkan fakta pada konteks. Apabila informasi tidak tercantum di konteks, jawab persis: \"Informasi tersebut tidak tercantum dalam konteks yang diberikan.\"",
+    "gold_output": "Manut konteks PP Nomor 55 Tahun 2022, wates omzet bebas pajak UMKM pribadi wantah Rp500.000.000 awarsa, lan omzet sane langkung keni PPh Final 0,5%.",
+    "base_output": "Wates omzet bebas pajak kanggo UMKM pribadi ya iku Rp500.000.000 per taun, sasela tarif PPh Final ya iku 0,5% kanggo omzet di luar wates iki.",
+    "base_scores": {
+      "qa_pass": 1.0,
+      "abstention_acc": null,
+      "grounded_fact_recall": 1.0,
+      "token_f1": 0.5091,
+      "abstained": false
+    },
+    "finetuned_output": "Manut konteks, wates omzet bebas pajak antuk UMKM pribadi mangda Rp500.000.000 per tahun lan tarif PPh Final 0,5% saking omzet langkung saking wates.",
+    "finetuned_scores": {
+      "qa_pass": 1.0,
+      "abstention_acc": null,
+      "grounded_fact_recall": 1.0,
+      "token_f1": 0.717,
+      "abstained": false
+    }
+  },
+  {
+    "id": "test_bali_reg_0000",
+    "variety": "bali",
+    "task": "register_conversion",
+    "direction": "casual_to_polite",
+    "corpus_source": "nusadialek_register_engine",
+    "prompt": "Ubah kalimat Bali berikut dari laras Basa Ketah/Andap ke laras Basa Alus secara tepat tanpa penjelasan tambahan:\n\nBeliin cang tipat cantok sik di Solok, cang sing ngelah pipis gede.",
+    "gold_output": "Ratu, tiang nunas ampura jagi ngarsayang tipat cantok ring Solok. Matur suksma.",
+    "base_output": "Beli cang tipat cantok sik di Solok, cang sing ngelah pipis gede.",
+    "base_scores": {
+      "register_acc": 0.0,
+      "marker_hit": 0.0,
+      "no_contamination": 0.0,
+      "token_f1": 0.25,
+      "matched_markers": [],
+      "leaked_markers": [
+        "cang",
+        "sing"
+      ]
+    },
+    "finetuned_output": "Tiang sampun nunas ampura nenten cang tipat cantok ring Solok, sareng tiang nunas ampura nenten madue.",
+    "finetuned_scores": {
+      "register_acc": 0.0,
+      "marker_hit": 1.0,
+      "no_contamination": 0.0,
+      "token_f1": 0.5,
+      "matched_markers": [
+        "tiang",
+        "sampun",
+        "nenten",
+        "ampura"
+      ],
+      "leaked_markers": [
+        "cang"
+      ]
+    }
+  },
+  {
+    "id": "test_batak_toba_trans_0000",
+    "variety": "batak_toba",
+    "task": "translation",
+    "direction": "daerah_to_id",
+    "corpus_source": "indonlp/NusaX-MT",
+    "prompt": "Terjemahkan kalimat Batak Toba berikut ke Bahasa Indonesia Baku secara tepat tanpa penjelasan tambahan:\n\nHotel on nungga jongjong sian tolu pulu taon naung salpu, dang dope au tubu.Inganan parbodarian parjolo di kota on. Nuaeng nungga godang jongjong hotel dison.",
+    "gold_output": "Hotel ini sudah berdiri sejak tiga puluh tahun yang lalu, sebelum saya lahir. Penginapan pertama di kota ini. Sekarang sudah banyak berdiri hotel di sini.",
+    "base_output": "Hotel di kota ini sudah berdiri selama tiga puluh tahun, dan sekarang sudah menjadi tempat tinggal para pemuda. Pada masa lalu, hotel itu dulu berada di pinggir kota.",
+    "base_scores": {
+      "chrf_pp": 47.64,
+      "token_f1": 0.5283,
+      "exact_match": 0.0
+    },
+    "finetuned_output": "Hotel di kota ini sudah berdiri sejak tahun 1950-an, sangat tua dan beraroma kuno. Tempat perawatan pria di kota ini. Banyak sekali hotel di kota ini.",
+    "finetuned_scores": {
+      "chrf_pp": 40.96,
+      "token_f1": 0.4706,
+      "exact_match": 0.0
+    }
+  },
+  {
+    "id": "test_batak_toba_cs_0000",
+    "variety": "batak_toba",
+    "task": "codeswitch_json",
+    "direction": "dialect_to_json",
+    "corpus_source": "nusadialek_umkm_engine",
+    "prompt": "Normalisasikan pesan campur-kode warga/UMKM berikut ke format JSON terstruktur untuk NusaStack RAG dengan tepat 5 kunci (\"normalized_id\", \"dialect\", \"register\", \"intent\", \"entities\") tanpa teks lain:\n\nLae, pesan jo rendang daging kemasan 11 pak tu Malang, piga do total arga molo 275rb?",
+    "gold_output": "{\"normalized_id\": \"Saya ingin memesan rendang daging kemasan sebanyak 11 unit untuk dikirim ke Malang dengan anggaran Rp275.000.\", \"dialect\": \"batak_toba\", \"register\": \"casual\", \"intent\": \"umkm_order_pricing\", \"entities\": {\"items\": [\"rendang daging kemasan\"], \"quantity\": 11, \"amount_idr\": 275000, \"location\": \"Malang\", \"payment_method\": null, \"service_or_doc\": null}}",
+    "base_output": "{\"normalized_id\": \"nusadialek_001\", \"dialect\": \"Jawa\", \"register\": \"casual\", \"intent\": \"inquiry_price\", \"entities\": {\"product\": \"rendang daging kemasan\", \"quantity\": \"11 pak\", \"location\": \"Malang\", \"price\": \"275rb\"}}",
+    "base_scores": {
+      "json_valid": 1.0,
+      "schema_exact": 0.0,
+      "dialect_acc": 0.0,
+      "register_acc": 1.0,
+      "intent_acc": 0.0,
+      "entity_f1": 0.25,
+      "normalized_id_f1": 0.0,
+      "codeswitch_pass": 0.0
+    },
+    "finetuned_output": "{\"normalized_id\": \"Saya ingin memesan rendang daging (11 unit) untuk dikirim ke Malang dengan anggaran Rp275.000.\", \"dialect\": \"batak_toba\", \"register\": \"casual\", \"intent\": \"umkm_order_pricing\", \"entities\": {\"items\": [\"rendang daging\"], \"quantity\": 11, \"amount_idr\": 275000, \"location\": \"Malang\", \"payment_method\": null, \"service_or_doc\": null}}",
+    "finetuned_scores": {
+      "json_valid": 1.0,
+      "schema_exact": 1.0,
+      "dialect_acc": 1.0,
+      "register_acc": 1.0,
+      "intent_acc": 1.0,
+      "entity_f1": 0.75,
+      "normalized_id_f1": 0.9375,
+      "codeswitch_pass": 1.0
+    }
+  },
+  {
+    "id": "test_bugis_makassar_qa_0000",
+    "variety": "bugis_makassar",
+    "task": "grounded_qa",
+    "direction": "grounded_answer",
+    "corpus_source": "nusadialek_grounded_qa",
+    "prompt": "Konteks Referensi:\nBerdasarkan PP Nomor 55 Tahun 2022, wajib pajak orang pribadi UMKM memperoleh batas omzet tidak kena pajak hingga Rp500.000.000 per tahun; omzet di atas batas tersebut dikenakan PPh Final sebesar 0,5%.\n\nPertanyaan (Bugis/Makassar - Sopan (Tabe')): Siyapa bate' omzet bebas pajak untu' UMKM pribadi na tarif PPh Final ko labe'i pole bate' iyaro?\n\nInstruksi: Jawab secara akurat dalam bahasa Bugis/Makassar hanya berdasarkan fakta pada konteks. Apabila informasi tidak tercantum di konteks, jawab persis: \"Informasi tersebut tidak tercantum dalam konteks yang diberikan.\"",
+    "gold_output": "Situru' konteks PP Nomor 55 Tahun 2022, bate' omzet bebas pajak UMKM pribadi iyanaritu Rp500.000.000 sitaung, na labe'na nakenna PPh Final 0,5%.",
+    "base_output": "Bate' omzet bebas pajak untu' UMKM pribadi ya Rp500.000.000 per taun.",
+    "base_scores": {
+      "qa_pass": 0.0,
+      "abstention_acc": null,
+      "grounded_fact_recall": 0.5,
+      "token_f1": 0.4737,
+      "abstained": false
+    },
+    "finetuned_output": "Situru' konteks, bate' omzet bebas pajak Rp500.000.000 ri bari PPh Final 0,5% ri UMKM pribadi.",
+    "finetuned_scores": {
+      "qa_pass": 1.0,
+      "abstention_acc": null,
+      "grounded_fact_recall": 1.0,
+      "token_f1": 0.6977,
+      "abstained": false
+    }
+  },
+  {
+    "id": "test_bugis_makassar_reg_0000",
+    "variety": "bugis_makassar",
+    "task": "register_conversion",
+    "direction": "casual_to_polite",
+    "corpus_source": "nusadialek_register_engine",
+    "prompt": "Ubah kalimat Bugis/Makassar berikut dari laras Biasa ke laras Sopan (Tabe') secara tepat tanpa penjelasan tambahan:\n\nSiyapa ballinna kapurung ri Solok? Aja' na masuli dudu.",
+    "gold_output": "Tabe' Daeng, siyapa ballinna kapurung ri Solok? Tarima kasi ri idi'.",
+    "base_output": "Siyapa ballinna kapurung ri Solok? Aja' na masuli dudu.",
+    "base_scores": {
+      "register_acc": 0.0,
+      "marker_hit": 0.0,
+      "no_contamination": 1.0,
+      "token_f1": 0.5,
+      "matched_markers": [],
+      "leaked_markers": []
+    },
+    "finetuned_output": "Tabe' Daeng, siyapa ballinna kapurung ri Solok? Tarima kasi ri idi'.",
+    "finetuned_scores": {
+      "register_acc": 1.0,
+      "marker_hit": 1.0,
+      "no_contamination": 1.0,
+      "token_f1": 1.0,
+      "matched_markers": [
+        "tabe'",
+        "daeng",
+        "idi'",
+        "tarima kasi"
+      ],
+      "leaked_markers": []
+    }
+  },
+  {
+    "id": "test_banjar_trans_0000",
+    "variety": "banjar",
+    "task": "translation",
+    "direction": "daerah_to_id",
+    "corpus_source": "Muennighoff/flores200",
+    "prompt": "Terjemahkan kalimat Banjar berikut ke Bahasa Indonesia Baku secara tepat tanpa penjelasan tambahan:\n\nBebelanja duty free ngitu ialah pilawang gasan menukar barang-barang nang kada bepajak wan kada becukai di bebarapa tempat.",
+    "gold_output": "Belanja di toko bebas bea adalah peluang untuk membeli barang yang bebas pajak dan cukai di sejumlah lokasi.",
+    "base_output": "Pembelian barang bebas pajak itu adalah pertukaran barang-barang yang tidak dikenai pajak dan tidak dikenai cukai di beberapa tempat.",
+    "base_scores": {
+      "chrf_pp": 41.06,
+      "token_f1": 0.4324,
+      "exact_match": 0.0
+    },
+    "finetuned_output": "Belanja duty free adalah peluang bagi Anda untuk menukar barang-barang tidak dikenakan pajak dan tidak diperlukan di beberapa tempat.",
+    "finetuned_scores": {
+      "chrf_pp": 37.2,
+      "token_f1": 0.3784,
+      "exact_match": 0.0
+    }
+  },
+  {
+    "id": "test_banjar_cs_0000",
+    "variety": "banjar",
+    "task": "codeswitch_json",
+    "direction": "dialect_to_json",
+    "corpus_source": "nusadialek_umkm_engine",
+    "prompt": "Normalisasikan pesan campur-kode warga/UMKM berikut ke format JSON terstruktur untuk NusaStack RAG dengan tepat 5 kunci (\"normalized_id\", \"dialect\", \"register\", \"intent\", \"entities\") tanpa teks lain:\n\nKa, ulun handak mamasan rendang daging kemasan 11 pak kirim ka Malang, barapa totalnya mun 275rb?",
+    "gold_output": "{\"normalized_id\": \"Saya ingin memesan rendang daging kemasan sebanyak 11 unit untuk dikirim ke Malang dengan anggaran Rp275.000.\", \"dialect\": \"banjar\", \"register\": \"casual\", \"intent\": \"umkm_order_pricing\", \"entities\": {\"items\": [\"rendang daging kemasan\"], \"quantity\": 11, \"amount_idr\": 275000, \"location\": \"Malang\", \"payment_method\": null, \"service_or_doc\": null}}",
+    "base_output": "{\"normalized_id\": \"nusadialek_001\", \"dialect\": \"Jawa\", \"register\": \"casual\", \"intent\": \"inquiry_price\", \"entities\": {\"product\": \"rendang daging kemasan\", \"quantity\": \"11 pak\", \"destination\": \"Malang\", \"total_price\": \"275rb\"}}",
+    "base_scores": {
+      "json_valid": 1.0,
+      "schema_exact": 0.0,
+      "dialect_acc": 0.0,
+      "register_acc": 1.0,
+      "intent_acc": 0.0,
+      "entity_f1": 0.0,
+      "normalized_id_f1": 0.0,
+      "codeswitch_pass": 0.0
+    },
+    "finetuned_output": "{\"normalized_id\": \"Saya ingin memesan rendang daging dalam kemasan 11 unit untuk dikirim ke Malang dengan anggaran Rp275.000.\", \"dialect\": \"banjar\", \"register\": \"casual\", \"intent\": \"umkm_order_pricing\", \"entities\": {\"items\": [\"rendang daging\"], \"quantity\": 11, \"amount_idr\": 275000, \"location\": \"Malang\", \"payment_method\": null, \"service_or_doc\": null}}",
+    "finetuned_scores": {
+      "json_valid": 1.0,
+      "schema_exact": 1.0,
+      "dialect_acc": 1.0,
+      "register_acc": 1.0,
+      "intent_acc": 1.0,
+      "entity_f1": 0.75,
+      "normalized_id_f1": 0.9412,
+      "codeswitch_pass": 1.0
+    }
+  },
+  {
+    "id": "test_betawi_cs_qa_0000",
+    "variety": "betawi_cs",
+    "task": "grounded_qa",
+    "direction": "grounded_answer",
+    "corpus_source": "nusadialek_grounded_qa",
+    "prompt": "Konteks Referensi:\nBerdasarkan PP Nomor 55 Tahun 2022, wajib pajak orang pribadi UMKM memperoleh batas omzet tidak kena pajak hingga Rp500.000.000 per tahun; omzet di atas batas tersebut dikenakan PPh Final sebesar 0,5%.\n\nPertanyaan (Betawi & Urban Nusantara Code-Switching - Indonesia Baku Santun): Berapa batas omzet bebas pajak UMKM perorangan dan tarif PPh Final kalau lewat batasnya sesuai aturan itu?\n\nInstruksi: Jawab secara akurat dalam bahasa Betawi & Urban Nusantara Code-Switching hanya berdasarkan fakta pada konteks. Apabila informasi tidak tercantum di konteks, jawab persis: \"Informasi tersebut tidak tercantum dalam konteks yang diberikan.\"",
+    "gold_output": "Berdasarkan konteks PP Nomor 55 Tahun 2022, omzet hingga Rp500.000.000 per tahun bebas pajak bagi UMKM orang pribadi, sedangkan kelebihannya dikenai PPh Final 0,5%.",
+    "base_output": "Batas omzet bebas pajak UMKM perorangan tu 500 juta rupiah, kalau lewat batas tu kena PPh Final 0,5%.",
+    "base_scores": {
+      "qa_pass": 0.0,
+      "abstention_acc": null,
+      "grounded_fact_recall": 0.5,
+      "token_f1": 0.3478,
+      "abstained": false
+    },
+    "finetuned_output": "Berdasarkan konteks, batas omzet bebas pajak UMKM perorangan adalah Rp500.000.000 dengan tarif PPh Final 0,5% untuk omzet di atas batas tersebut.",
+    "finetuned_scores": {
+      "qa_pass": 1.0,
+      "abstention_acc": null,
+      "grounded_fact_recall": 1.0,
+      "token_f1": 0.5098,
+      "abstained": false
+    }
+  },
+  {
+    "id": "test_betawi_cs_reg_0000",
+    "variety": "betawi_cs",
+    "task": "register_conversion",
+    "direction": "casual_to_polite",
+    "corpus_source": "nusadialek_register_engine",
+    "prompt": "Ubah kalimat Betawi & Urban Nusantara Code-Switching berikut dari laras Betawi & Urban Campur-Kode ke laras Indonesia Baku Santun secara tepat tanpa penjelasan tambahan:\n\nGue kaga ngerti gimana cara daftar NIB buat usaha laksa betawi di Solok, lu tau gak?",
+    "gold_output": "Mohon maaf, saya belum memahami bagaimana tata cara pendaftaran NIB untuk usaha laksa betawi di Solok. Apakah Bapak mengetahuinya? Terima kasih.",
+    "base_output": "Aku tidak mengerti bagaimana cara mendaftar NIB untuk usaha layanan laksa di Solok, apakah kau tahu?",
+    "base_scores": {
+      "register_acc": 1.0,
+      "marker_hit": 1.0,
+      "no_contamination": 1.0,
+      "token_f1": 0.4865,
+      "matched_markers": [
+        "tidak",
+        "bagaimana",
+        "apakah"
+      ],
+      "leaked_markers": []
+    },
+    "finetuned_output": "Mohon maaf, saya belum memahami tata cara pengajuan NIB untuk usaha laksa betawi di Solok. Apakah Bapak mengetahuinya? Terima kasih.",
+    "finetuned_scores": {
+      "register_acc": 1.0,
+      "marker_hit": 1.0,
+      "no_contamination": 1.0,
+      "token_f1": 0.9268,
+      "matched_markers": [
+        "saya",
+        "bapak",
+        "mohon",
+        "terima kasih",
+        "apakah"
+      ],
+      "leaked_markers": []
+    }
+  }
+]
