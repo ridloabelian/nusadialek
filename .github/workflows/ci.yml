@@ -66,8 +66,8 @@ jobs:
         run: |
           TAG="${GITHUB_REF_NAME}"
           for attempt in 1 2 3 4 5; do
-            if gh release view "${TAG}" >/dev/null 2>&1; then
-              gh release upload "${TAG}" dist/* --clobber
+            if gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+              gh release upload "${TAG}" dist/* --repo "${GITHUB_REPOSITORY}" --clobber
               exit 0
             fi
             sleep 3
