@@ -12,6 +12,18 @@ requires-python = ">=3.10"
 authors = [
     { name = "Ridlo Abelian", email = "4745505+ridloabelian@users.noreply.github.com" },
 ]
+keywords = ["indonesian-nlp", "nusantara", "regional-languages", "qwen3", "lora", "llm"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 dependencies = []
 
 [project.optional-dependencies]
@@ -26,6 +38,16 @@ train = [
     "accelerate>=0.34",
     "datasets>=2.18",
 ]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/ridloabelian/nusadialek"
+Repository = "https://github.com/ridloabelian/nusadialek"
+Issues = "https://github.com/ridloabelian/nusadialek/issues"
+HuggingFace = "https://huggingface.co/ridloabelian/nusadialek-qwen3-4b-lora"
+NusaStack = "https://github.com/ridloabelian/nusastack"
 
 [tool.setuptools.packages.find]
 where = ["src"]

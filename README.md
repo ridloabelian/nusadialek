@@ -5,6 +5,7 @@
 [![Model GGUF](https://img.shields.io/badge/HF%20GGUF-ridloabelian%2Fnusadialek--qwen3--4b--gguf-teal)](https://huggingface.co/ridloabelian/nusadialek-qwen3-4b-gguf)
 [![Playground](https://img.shields.io/badge/HF%20Space-nusadialek--playground-purple)](https://huggingface.co/spaces/ridloabelian/nusadialek-playground)
 [![License](https://img.shields.io/badge/License-Apache--2.0-orange)](LICENSE)
+[![CI](https://github.com/ridloabelian/nusadialek/actions/workflows/ci.yml/badge.svg)](https://github.com/ridloabelian/nusadialek/actions/workflows/ci.yml)
 
 **NusaDialek-4B v1.0** adalah model AI linguistik Nusantara berbasis **`Qwen/Qwen3-4B-Instruct-2507` (`Apache-2.0`)** dengan adapter LoRA (`r=32, alpha=64`, native `bf16`) serta ekspor **GGUF** (`nusadialek-qwen3-4b-v1-Q4_K_M.gguf` + `nusadialek-qwen3-4b-v1-lora-f16.gguf`) menggunakan `llama.cpp` release **`b13097`**.
 
@@ -113,6 +114,14 @@ PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -v
 - **HF GGUF (Standalone Q4_K_M + LoRA F16):** https://huggingface.co/ridloabelian/nusadialek-qwen3-4b-gguf
 - **HF Playground Space:** https://huggingface.co/spaces/ridloabelian/nusadialek-playground
 - **GitHub Repository:** https://github.com/ridloabelian/nusadialek
+- **NusaStack Unified Pipeline (`nusastack>=2.1.0`):** https://github.com/ridloabelian/nusastack · [Starter Kit](https://github.com/ridloabelian/nusastack-starter-kit)
+
+### Pengujian Lokal
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 -m compileall -q src scripts tests
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -m pytest -v
+```
 
 ---
 
